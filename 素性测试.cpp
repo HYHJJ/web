@@ -31,3 +31,29 @@ void sieve(int n, bool primes[]) {
 	}
 }
 
+int main(int argc,char* argv[]) {
+	if (argc != 2) {
+		return 1;
+	}
+	int n = atoi(argv[1]);
+	bool* primes = new bool[n + 1];
+	sieve(n, primes);
+	srand(static_cast<unsigned int>(time(0)));
+	for (int p = 2; p <= n; p++) {
+		if (primes[p]) {
+			long long a;
+			if (p == 2) {
+				a = 1;
+			}
+			else {
+				a = 2 + rand() % (p - 2);
+			}
+			long long r = mod_exp(a, p - 1, p);
+				if (r == 1) {
+					std::cout << p << std::endl;
+			}
+		}
+	}
+	delete[] primes;
+	return 0;
+}
