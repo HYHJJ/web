@@ -17,3 +17,17 @@ long long mod_exp(long long a, long long e, long long m) {
 	return result;
 }
 
+void sieve(int n, bool primes[]) {
+	memset(primes, true, sizeof(bool) * (n + 1));
+
+	primes[0] = primes[1] = false;
+
+	for (int p = 2; p * p <= n; p++) {
+		if (primes[p] == true) {
+			for (int i = p * p; i <= n; i += p) {
+				primes[i] = false;
+			}
+		}
+	}
+}
+
